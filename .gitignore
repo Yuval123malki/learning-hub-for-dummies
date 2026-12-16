@@ -1,0 +1,17 @@
+# macOS / OS files
+.DS_Store
+._*
+Thumbs.db
+
+# Ignore personal course materials & generated site if forked publicly
+# (Remove the lines below only if you explicitly want to commit your private course files)
+my-courses/*/*/*
+!my-courses/course-1-example/*/README.txt
+hub/assets/videos/*.mp4
+hub/assets/audio/*.mp3
+
+# Local secrets / temp
+.env
+.env.*
+*.log
+tmp/
