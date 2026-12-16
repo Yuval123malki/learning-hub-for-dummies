@@ -35,7 +35,7 @@
 2. כאן בדף GitHub הזה, לחצו למעלה על הכפתור הירוק **`<> Code`** ← ואז **`Download ZIP`**.
    *(למי שעובד עם Git: אפשר פשוט להריץ `git clone`.)*
 3. חלצו את קובץ ה-ZIP לתיקייה רגילה במחשב (למשל בתוך `Documents`).
-4. פתחו את **Antigravity**, לחצו **`Open Folder`** ובחרו את התיקייה **`learning-hub-starter`** שחילצתם.
+4. פתחו את **Antigravity**, לחצו **`Open Folder`** ובחרו את התיקייה **`learning-hub-for-dummies`** שחילצתם.
 
 > **איך ה-Skill נטען?**  
 > מכיוון שהקובץ [`.agents/skills/course-learning-hub/SKILL.md`](./.agents/skills/course-learning-hub/SKILL.md) כבר יושב בתוך התיקייה שפתחתם — **Antigravity מזהה ומפעיל אותו אוטומטית!** אין צורך בהתקנה נוספת.  
@@ -254,7 +254,7 @@ Antigravity מתחבר לדפדפן הפנימי עם חשבון ה-**NotebookLM
 ## 🗂️ מבנה התיקייה (Repo Structure)
 
 ```text
-learning-hub-starter/
+learning-hub-for-dummies/
 ├── README.md                                  # המדריך הזה (שלב-אחרי-שלב)
 ├── LICENSE                                    # רישיון MIT (חופשי לשימוש ושיתוף)
 ├── .agents/
