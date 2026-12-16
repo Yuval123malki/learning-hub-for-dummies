@@ -34,6 +34,9 @@ Ensure `hub/` contains:
 
 ### 3. Safe Upload & Deployment Rules
 - **Cache-Busting**: Update `?v=<date>` query strings on modified `.css` / `.js` tags in `hub/index.html` so iOS Safari standalone PWAs immediately fetch updates.
+- **CRITICAL — HTTP `206 Partial Content` Range Streaming for Videos/Audio in `_worker.js`**:
+  - Cloudflare Pages' `env.ASSETS.fetch(request)` inside `_worker.js` strips/ignores `Range: bytes=...` headers and returns `HTTP 200` without `Accept-Ranges: bytes`, which breaks video seeking/scrubbing on Desktop Chrome!
+  - Always intercept `/assets/videos/` and `/assets/audio/` in `_worker.js` before falling through to `env.ASSETS.fetch(request)`: cache the asset in `caches.default`, parse `Range: bytes=start-end` (capping open-ended `bytes=start-` to a 2 MB chunk), and return proper RFC-7233 `HTTP 206 Partial Content` + `Accept-Ranges: bytes` + `Content-Range: bytes start-end/total` + `Content-Length`!
 - **Include `_worker.js` & `_headers` on EVERY Deployment**: When deploying via Cloudflare Pages Direct Upload API (or `wrangler pages deploy hub`), NEVER omit `_worker.js` or `_headers` — otherwise `/api/*` sync endpoints silently break!
 - **Pre-Flight Asset Check**: When using the Direct Upload API, always read the manifest directly from the generated JSON file (never hand-type hashes), ensure `.mp4` assets are uploaded with `contentType: "video/mp4"`, and verify `/pages/assets/check-missing` returns `[]` before calling `POST /deployments`.
 - **Post-Deploy Check**: Verify `https://<project>.pages.dev/api/health` returns `{"ok":true,"kv":true}`.
